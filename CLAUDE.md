@@ -14,6 +14,8 @@ Modèle économique : freemium avec abonnement **Briqo Pro** via **RevenueCat**.
 
 ## Architecture
 - `src/api.ts` : client Rebrickable v3, file d'attente 1 req/s (limite de l'API), retry sur 429.
+- `src/demo.ts` : 8 sets inventés, utilisés par `api.ts` quand il n'y a pas de clé Rebrickable (`demo-*`).
+- `src/dialog.ts` : `showAlert` / `shareText`, qui marchent aussi sur le web.
 - `src/inventory.ts` : inventaires normalisés + cache hors-ligne AsyncStorage (`inv:v1:<set>`).
 - `src/coverage.ts` : calcul « que puis-je construire », export CSV Rebrickable (`Part,Color,Quantity`).
 - `src/store.ts` : zustand persisté (collection, souhaits, vérifs, récents, onboarded, demoPremium).
@@ -39,12 +41,11 @@ Gratuit : recherche, fiches, % constructible, 10 sets, 1 vérification. Pro : co
 - Tout testé dans l'aperçu web (mode démo) : onboarding, paywall, limites, achat simulé, déblocage.
 - **Pas encore fait** : vrais achats (nécessite clés RevenueCat + development build EAS), test complet sur iPhone.
 
-## Prochaines étapes
-1. Remplacer `com.briqo.app` (app.json) par un identifiant unique **avant le premier build**.
-2. Suivre `PUBLIER.md` : comptes Apple/Google/RevenueCat, produits `briqo_pro_annual|monthly|lifetime`, variables EAS, builds.
-3. Mettre en ligne la politique de confidentialité (`CONFIDENTIALITE.md`).
-4. v1.1 : proxy serveur pour garder la clé Rebrickable secrète ; vérifier les conditions commerciales de Rebrickable.
-5. Idées premium futures : scan de boîte (code-barres), valeur de collection, synchro compte Rebrickable, pièces en vrac.
+## Prochaines étapes (seulement en cas de publication, pas prévue pour l'instant)
+1. Suivre `PUBLIER.md` : comptes Apple/Google/RevenueCat, produits `briqo_pro_annual|monthly|lifetime`, variables EAS, builds.
+2. Mettre en ligne la politique de confidentialité (`CONFIDENTIALITE.md`).
+3. v1.1 : proxy serveur pour garder la clé Rebrickable secrète ; vérifier les conditions commerciales de Rebrickable.
+4. Idées premium futures : scan de boîte (code-barres), valeur de collection, synchro compte Rebrickable, pièces en vrac.
 
 ## Règles
 - Ne pas utiliser « LEGO » dans le nom de l'app ni les mots-clés store (marque tierce) ; garder la mention

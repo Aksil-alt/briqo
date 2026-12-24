@@ -13,9 +13,7 @@ Tout se fait depuis Windows grâce à **EAS** (les serveurs d'Expo compilent l'a
 | Google Play Console | 25 $ une fois | https://play.google.com/console/signup |
 | RevenueCat | gratuit jusqu'à 2 500 $/mois de revenus | https://app.revenuecat.com/signup |
 
-> ⚠️ **Identifiant de l'app** : `com.briqo.app` (dans `app.json`) est peut-être déjà pris.
-> Remplace-le par un identifiant à toi, ex. `com.tonpseudo.briqo`, **avant le premier build** :
-> il ne peut plus changer ensuite. Vérifie aussi que le nom « Briqo » est libre sur les deux stores.
+> **Identifiant de l'app** : `com.aksilalt.briqo` (dans `app.json`). Il devient définitif au premier envoi sur un store.
 
 ```powershell
 npm install -g eas-cli

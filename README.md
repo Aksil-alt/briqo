@@ -1,8 +1,16 @@
-# Briqo — l'appli compagnon pour Rebrickable
+# Briqo
 
-App iOS (et Android plus tard) en **React Native + Expo**, développable entièrement depuis Windows.
+L'appli compagnon des collectionneurs de briques : cherche un set, suis ta collection et découvre ce que tu peux construire avec les pièces que tu as déjà.
+Fait avec **React Native + Expo**, entièrement depuis Windows.
 
-## Ce que fait la v0.1
+| Explorer | Fiche set | Construire | Vérification |
+|---|---|---|---|
+| ![Explorer](docs/captures/explorer.png) | ![Fiche](docs/captures/fiche.png) | ![Construire](docs/captures/construire.png) | ![Vérification](docs/captures/verification.png) |
+
+Projet personnel : l'app n'est pas publiée sur les stores et l'abonnement Pro est **simulé** (aucun paiement).
+Sans clé Rebrickable, elle démarre en **mode démo** avec 8 sets inventés, pour tout essayer.
+
+## Fonctions
 
 | Onglet / écran | Valeur ajoutée |
 |---|---|
@@ -13,7 +21,11 @@ App iOS (et Android plus tard) en **React Native + Expo**, développable entièr
 | **Construire** | Additionne les pièces de tous tes sets et **classe tes souhaits par % constructible** (option « ignorer les couleurs » pour les MOCs). |
 | **Hors-ligne** | Chaque inventaire téléchargé reste sur le téléphone. |
 
-## Lancer l'app (Windows → iPhone)
+## Lancer l'app
+
+Dans le navigateur : `npm install`, puis `npm run web`.
+
+Sur iPhone, depuis Windows :
 
 1. Installe **Node.js LTS** : <https://nodejs.org> (ou `winget install OpenJS.NodeJS.LTS`).
 2. Installe **Expo Go** sur ton iPhone (App Store).
@@ -26,25 +38,13 @@ npx expo start
 ```
 
 4. Scanne le QR code avec l'appareil photo de l'iPhone → l'app s'ouvre dans Expo Go.
-5. Onglet **Réglages** → colle ta clé API Rebrickable (gratuite sur <https://rebrickable.com/api/>).
+5. Facultatif, pour les vrais sets : onglet **Réglages** → colle ta clé API Rebrickable (gratuite sur <https://rebrickable.com/api/>).
 
 > Si Expo Go dit que le SDK est trop ancien : `npm install expo@latest` puis `npx expo install --fix`.
 
-## Publier sur l'App Store sans Mac
+## Aller plus loin
 
-```powershell
-npm install -g eas-cli
-eas build -p ios
-eas submit -p ios
-```
-
-Il faut un compte Apple Developer (99 $/an). EAS compile l'app dans le cloud.
-
-## Avant la version payante
-
-- **Clé API** : en production, ne pas demander de clé à l'utilisateur ; passer par un petit serveur proxy qui détient ta clé (et met en cache), et vérifier les conditions d'usage commercial de Rebrickable.
-- **Abonnement** : RevenueCat (`react-native-purchases`) gère les abonnements iOS + Android.
-- Idées premium : scan de boîte (code-barres → set), suivi de valeur de la collection, synchro avec le compte Rebrickable, pièces en vrac.
+La marche à suivre pour une vraie publication (comptes, abonnements RevenueCat, builds EAS) est dans [PUBLIER.md](PUBLIER.md).
 
 ## Structure
 
@@ -55,7 +55,11 @@ app/            écrans (expo-router)
   check/[setNum] vérification pièce par pièce
 src/
   api.ts        client Rebrickable v3 (file d'attente 1 req/s)
+  demo.ts       sets de démonstration (sans clé)
   inventory.ts  inventaires + cache hors-ligne
   coverage.ts   calcul « que puis-je construire »
   store.ts      collection, souhaits, vérifs (persistés)
 ```
+
+Briqo n'est ni affilié ni approuvé par le groupe LEGO. LEGO® est une marque du groupe LEGO.
+Données de sets et de pièces fournies par Rebrickable.com.

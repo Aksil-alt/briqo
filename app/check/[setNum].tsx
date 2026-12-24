@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { showAlert, shareText } from '../../src/dialog';
 import { getSet } from '../../src/api';
 import { Button, ColorDot, EmptyState, ProgressBar, Segmented } from '../../src/components';
 import { toReadableList, toRebrickableCsv } from '../../src/coverage';
@@ -100,18 +101,18 @@ export default function CheckScreen() {
     if (!set || !gate('export')) return;
     const m = missing();
     if (!m.length) {
-      Alert.alert('Set complet 🎉', 'Toutes les pièces ont été trouvées.');
+      showAlert('Set complet 🎉', 'Toutes les pièces ont été trouvées.');
       return;
     }
-    Alert.alert('Exporter les pièces manquantes', `${fmt(total - foundTotal)} pièces`, [
-      { text: 'Liste lisible', onPress: () => Share.share({ message: toReadableList(`Manquant — ${set.set_num} ${set.name}`, m) }) },
-      { text: 'CSV Rebrickable', onPress: () => Share.share({ message: toRebrickableCsv(m) }) },
+    showAlert('Exporter les pièces manquantes', `${fmt(total - foundTotal)} pièces`, [
+      { text: 'Liste lisible', onPress: () => shareText(toReadableList(`Manquant — ${set.set_num} ${set.name}`, m)) },
+      { text: 'CSV Rebrickable', onPress: () => shareText(toRebrickableCsv(m)) },
       { text: 'Annuler', style: 'cancel' },
     ]);
   };
 
   const reset = () =>
-    Alert.alert('Cette vérification', 'Que veux-tu faire du décompte de ce set ?', [
+    showAlert('Cette vérification', 'Que veux-tu faire du décompte de ce set ?', [
       { text: 'Remettre à zéro', style: 'destructive', onPress: () => resetCheck(setNum) },
       {
         text: 'Supprimer la vérification',
@@ -144,7 +145,7 @@ export default function CheckScreen() {
         options={{
           title: set.set_num,
           headerRight: () => (
-            <View style={{ flexDirection: 'row', gap: 18 }}>
+            <View style={{ flexDirection: 'row', gap: 18, paddingRight: 12 }}>
               <Pressable hitSlop={10} onPress={reset}><Ionicons name="refresh" size={22} color={t.text} /></Pressable>
               <Pressable hitSlop={10} onPress={share}><Ionicons name="share-outline" size={22} color={t.text} /></Pressable>
             </View>

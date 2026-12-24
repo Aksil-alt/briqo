@@ -5,15 +5,14 @@ import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   FlatList,
   Pressable,
-  Share,
   StyleSheet,
   Text,
   View,
   useWindowDimensions,
 } from 'react-native';
+import { showAlert, shareText } from '../../src/dialog';
 import { getMinifigs, getSet, getTheme } from '../../src/api';
 import {
   Button,
@@ -23,6 +22,7 @@ import {
   ProgressBar,
   Segmented,
 } from '../../src/components';
+import { isDemo } from '../../src/demo';
 import { coverage, toReadableList, toRebrickableCsv } from '../../src/coverage';
 import { useOwnedPool } from '../../src/hooks';
 import { FREE, useGate } from '../../src/premium';
@@ -111,9 +111,9 @@ export default function SetScreen() {
   const shareMissing = () => {
     if (!cov || !gate('export')) return;
     const title = `Pièces manquantes pour ${set.set_num} ${set.name}`;
-    Alert.alert('Exporter les pièces manquantes', undefined, [
-      { text: 'Liste lisible', onPress: () => Share.share({ message: toReadableList(title, cov.missing) }) },
-      { text: 'CSV Rebrickable', onPress: () => Share.share({ message: toRebrickableCsv(cov.missing) }) },
+    showAlert('Exporter les pièces manquantes', undefined, [
+      { text: 'Liste lisible', onPress: () => shareText(toReadableList(title, cov.missing)) },
+      { text: 'CSV Rebrickable', onPress: () => shareText(toRebrickableCsv(cov.missing)) },
       { text: 'Annuler', style: 'cancel' },
     ]);
   };
@@ -210,10 +210,12 @@ export default function SetScreen() {
         </Card>
       ) : null}
 
-      <Pressable onPress={() => WebBrowser.openBrowserAsync(`https://rebrickable.com/sets/${setNum}/`)} style={styles.link}>
-        <Text style={{ color: t.sub, fontSize: 13 }}>Voir sur Rebrickable (MOCs, instructions)</Text>
-        <Ionicons name="open-outline" size={14} color={t.sub} />
-      </Pressable>
+      {isDemo(setNum) ? null : (
+        <Pressable onPress={() => WebBrowser.openBrowserAsync(`https://rebrickable.com/sets/${setNum}/`)} style={styles.link}>
+          <Text style={{ color: t.sub, fontSize: 13 }}>Voir sur Rebrickable (MOCs, instructions)</Text>
+          <Ionicons name="open-outline" size={14} color={t.sub} />
+        </Pressable>
+      )}
 
       <Segmented<Tab>
         value={tab}

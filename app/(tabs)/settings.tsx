@@ -4,8 +4,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { showAlert } from '../../src/dialog';
 import { testApiKey } from '../../src/api';
 import { Button, Card, ScreenTitle } from '../../src/components';
 import { cachedInventoryCount, clearInventories } from '../../src/inventory';
@@ -47,9 +48,9 @@ export default function SettingsScreen() {
     setRestoring(true);
     try {
       const ok = await restore();
-      Alert.alert(ok ? 'Achats restaurés' : 'Aucun achat trouvé', ok ? 'Briqo Pro est actif.' : "Aucun abonnement actif n'est associé à ce compte.");
+      showAlert(ok ? 'Achats restaurés' : 'Aucun achat trouvé', ok ? 'Briqo Pro est actif.' : "Aucun abonnement actif n'est associé à ce compte.");
     } catch (e) {
-      Alert.alert('Restauration impossible', errMsg(e));
+      showAlert('Restauration impossible', errMsg(e));
     } finally {
       setRestoring(false);
     }
@@ -110,7 +111,7 @@ export default function SettingsScreen() {
           variant="secondary"
           icon="trash-outline"
           onPress={() =>
-            Alert.alert('Vider le cache ?', 'Ta collection est conservée, seuls les inventaires seront retéléchargés.', [
+            showAlert('Vider le cache ?', 'Ta collection est conservée, seuls les inventaires seront retéléchargés.', [
               { text: 'Annuler', style: 'cancel' },
               { text: 'Vider', style: 'destructive', onPress: () => clearInventories().then(() => setCached(0)) },
             ])

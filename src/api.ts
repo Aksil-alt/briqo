@@ -1,3 +1,4 @@
+import { demoSearch, demoSet, demoTheme, isDemo } from './demo';
 import { useStore } from './store';
 import type { RBMinifig, RBSet, RBSetPart, RBTheme } from './types';
 
@@ -54,25 +55,29 @@ async function get<T>(pathOrUrl: string, attempt = 0): Promise<T> {
   return (await res.json()) as T;
 }
 
-export function searchSets(query: string, page = 1) {
+export async function searchSets(query: string, page = 1) {
+  if (!getApiKey()) return demoSearch(query);
   return get<Page<RBSet>>(
     `/lego/sets/?search=${encodeURIComponent(query)}&page_size=30&page=${page}&ordering=-year`
   );
 }
 
-export function latestSets(page = 1) {
+export async function latestSets(page = 1) {
+  if (!getApiKey()) return demoSearch();
   const y = new Date().getFullYear();
   return get<Page<RBSet>>(
     `/lego/sets/?min_year=${y - 1}&min_parts=100&ordering=-year&page_size=30&page=${page}`
   );
 }
 
-export function getSet(setNum: string) {
+export async function getSet(setNum: string) {
+  if (isDemo(setNum)) return demoSet(setNum).set;
   return get<RBSet>(`/lego/sets/${encodeURIComponent(setNum)}/`);
 }
 
 const themeCache = new Map<number, RBTheme>();
 export async function getTheme(id: number) {
+  if (id < 0) return demoTheme(id);
   const hit = themeCache.get(id);
   if (hit) return hit;
   const t = await get<RBTheme>(`/lego/themes/${id}/`);
@@ -81,6 +86,7 @@ export async function getTheme(id: number) {
 }
 
 export async function getMinifigs(setNum: string) {
+  if (isDemo(setNum)) return demoSet(setNum).minifigs;
   const p = await get<Page<RBMinifig>>(
     `/lego/sets/${encodeURIComponent(setNum)}/minifigs/?page_size=100`
   );
@@ -88,6 +94,7 @@ export async function getMinifigs(setNum: string) {
 }
 
 export async function fetchAllSetParts(setNum: string) {
+  if (isDemo(setNum)) return demoSet(setNum).parts;
   let url: string | null = `/lego/sets/${encodeURIComponent(setNum)}/parts/?page_size=1000&inc_minifig_parts=1`;
   const out: RBSetPart[] = [];
   while (url) {

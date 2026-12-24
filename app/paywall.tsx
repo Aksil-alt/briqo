@@ -3,8 +3,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { showAlert } from '../src/dialog';
 import { BrickStack } from '../src/illustrations';
 import { FEATURE_PITCH, type Feature } from '../src/premium';
 import { DEMO_MODE, annualSavings, getPlans, purchase, restore, type Plan } from '../src/purchases';
@@ -75,11 +76,11 @@ export default function Paywall() {
       const ok = await purchase(plan);
       if (ok) {
         haptic.success();
-        Alert.alert('Bienvenue dans Briqo Pro 🎉', 'Toutes les fonctions sont débloquées.');
+        showAlert('Bienvenue dans Briqo Pro 🎉', 'Toutes les fonctions sont débloquées.');
         close();
       }
     } catch (e) {
-      Alert.alert('Achat impossible', errMsg(e));
+      showAlert('Achat impossible', errMsg(e));
     } finally {
       setBusy(null);
     }
@@ -89,10 +90,10 @@ export default function Paywall() {
     setBusy('restore');
     try {
       const ok = await restore();
-      Alert.alert(ok ? 'Achats restaurés' : 'Aucun achat trouvé', ok ? 'Briqo Pro est actif.' : "Aucun abonnement actif n'est associé à ce compte.");
+      showAlert(ok ? 'Achats restaurés' : 'Aucun achat trouvé', ok ? 'Briqo Pro est actif.' : "Aucun abonnement actif n'est associé à ce compte.");
       if (ok) close();
     } catch (e) {
-      Alert.alert('Restauration impossible', errMsg(e));
+      showAlert('Restauration impossible', errMsg(e));
     } finally {
       setBusy(null);
     }

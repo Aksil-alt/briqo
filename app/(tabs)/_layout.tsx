@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 import { useStore } from '../../src/store';
 import { useTheme } from '../../src/theme';
 
@@ -13,7 +14,8 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: t.text,
         tabBarInactiveTintColor: t.sub,
-        tabBarStyle: { backgroundColor: t.card, borderTopColor: t.border },
+        // Sur le web, la hauteur par défaut rogne les libellés.
+        tabBarStyle: { backgroundColor: t.card, borderTopColor: t.border, ...(Platform.OS === 'web' ? { height: 60 } : null) },
       }}
     >
       <Tabs.Screen

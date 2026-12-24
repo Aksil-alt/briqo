@@ -47,7 +47,6 @@ export default function ExploreScreen() {
 
   const load = useCallback(
     async (p: number) => {
-      if (!keyOk) return;
       const id = ++reqId.current;
       setLoading(true);
       setError(null);
@@ -73,29 +72,27 @@ export default function ExploreScreen() {
 
   const open = (setNum: string) => router.push(`/set/${setNum}`);
 
-  if (!keyOk) {
-    return (
-      <View style={{ flex: 1, backgroundColor: t.bg, paddingTop: insets.top + 12, paddingHorizontal: PAD }}>
-        <ScreenTitle title="Explorer" />
-        <EmptyState
-          icon="key-outline"
-          title="Connecte Rebrickable"
-          text="Briqo utilise la base de données Rebrickable (plus de 20 000 sets). Ajoute ta clé API gratuite pour commencer."
-          action={{ label: 'Ajouter ma clé', onPress: () => router.push('/settings') }}
-        />
-      </View>
-    );
-  }
-
   const header = (
     <View>
       <ScreenTitle title="Explorer" subtitle="Tous les sets, toutes les pièces." />
+      {keyOk ? null : (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/settings')}
+          style={{ backgroundColor: t.card, borderColor: t.accent, borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 12 }}
+        >
+          <Text style={{ color: t.text, fontWeight: '700' }}>Mode démo</Text>
+          <Text style={{ color: t.sub, fontSize: 13, lineHeight: 18, marginTop: 2 }}>
+            Ces sets sont inventés, pour essayer l'app. Ajoute ta clé Rebrickable gratuite pour voir les vrais →
+          </Text>
+        </Pressable>
+      )}
       <View style={[styles.search, { backgroundColor: t.muted }]}>
         <Ionicons name="search" size={18} color={t.sub} />
         <TextInput
           value={q}
           onChangeText={setQ}
-          placeholder="Nom ou numéro de set (ex. 10497, Faucon)"
+          placeholder={keyOk ? 'Nom ou numéro de set (ex. 10497)' : 'Nom du set (ex. phare)'}
           placeholderTextColor={t.sub}
           style={{ flex: 1, color: t.text, fontSize: 16, paddingVertical: 10 }}
           autoCorrect={false}
@@ -115,7 +112,7 @@ export default function ExploreScreen() {
         </>
       ) : null}
 
-      <SectionTitle>{dq ? 'Résultats' : 'Nouveautés'}</SectionTitle>
+      <SectionTitle>{dq ? 'Résultats' : keyOk ? 'Nouveautés' : 'Sets de démonstration'}</SectionTitle>
     </View>
   );
 
@@ -156,7 +153,7 @@ export default function ExploreScreen() {
         ) : (
           <Pressable onPress={() => router.push('/settings')}>
             <Text style={{ color: t.sub, fontSize: 11, textAlign: 'center', marginTop: 24 }}>
-              Données fournies par Rebrickable.com
+              {keyOk ? 'Données fournies par Rebrickable.com' : 'Sets de démonstration, dessinés pour Briqo'}
             </Text>
           </Pressable>
         )
